@@ -2,6 +2,7 @@
   "version": 1,
   "description": "Upstream GitHub skill sources mapped to local categorized directories in LITMIC188/skills.",
   "protected": [
+    "ai-workflow/matt-prompt-router",
     "ai-workflow/task-relay-planner",
     "frontend-ui/web-design"
   ],
