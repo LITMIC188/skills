@@ -176,7 +176,34 @@ skills/
 
 ## 三、各平台安装方案（Antigravity / Claude Code / Codex / Cursor）
 
-> [!NOTE] 先看懂一条核心原则
+### 零动手：直接发给 AI 帮你自动安装（复制即用）
+
+如果你懒得自己敲命令，直接把下面对应的一段话**发给你的 AI 助手**，让它自己帮你克隆并配置好全局环境：
+
+#### 发给本机 Antigravity（AGY）的一键安装口令
+```text
+请帮我全局安装 https://github.com/LITMIC188/skills.git 里的全部插件：
+1. 将仓库克隆到我本机的 ~/code/skills（如果目录已存在则执行 git pull 更新到最新 main）；
+2. 读取或更新我本机的 ~/.gemini/config/plugins.json，在 inherits 中接入 ~/code/skills/plugins.json（保留原有其他配置，不要直接覆盖）；
+3. 核对 8 个分类插件（ai-workflow、matt-pocock、obsidian、ocr、documents、nas-zspace、frontend-ui、patent）和 SKILL.md 是否完整可用，最后告诉我怎么按需禁用暂时不用的插件。
+```
+
+#### 发给本机 Claude Code / Codex / Cursor 的一键安装口令
+```text
+请帮我全局安装 https://github.com/LITMIC188/skills.git 里的全部 Skills：
+1. 将仓库克隆到我本机的 ~/code/skills（如果已存在则 git pull 更新）；
+2. 把 ~/code/skills/*/skills/* 下的所有技能目录软链接到你当前客户端的全局 skills 目录（Claude Code 为 ~/.claude/skills/，Codex 为 ~/.codex/skills/，Cursor 为 ~/.cursor/skills/）；
+3. 统计并确认全部 83 个技能都已正确链接、可被自动发现。
+```
+
+#### 发给 AI 挂载到当前项目（Git Submodule）的口令
+```text
+请帮我把 https://github.com/LITMIC188/skills.git 以 Git Submodule 方式挂载到当前项目的 .agents/plugins 目录，提交变更；如果是 Codex/Cursor 项目，再把需要启用的分类技能软链接到 .agents/skills/。
+```
+
+---
+
+> [!NOTE] 手动安装先看懂一条核心原则
 > Antigravity 可以直接识别本仓库的 **Plugin 插件结构**（`<分类>/plugin.json` + `<分类>/skills/<技能>`）；  
 > 而 **Claude Code / Codex / Cursor** 默认只扫一层 `<技能名>/SKILL.md`。所以跨平台最省心的做法是：**把本仓库克隆到一个固定位置，再用一行命令把 8 个分类里的技能“软链接”过去**（软链接不占双份空间，`git pull` 后全平台同步更新）。
 
