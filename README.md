@@ -1,6 +1,6 @@
 # 个人 AI Skills 技能库（插件化分级版）
 
-这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 8 个大类、83 个技能**。  
+这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 8 个大类、84 个技能**。  
 每个大类都已经做成了标准的 **Antigravity 插件（Plugin）** 结构（里面有 `plugin.json` 和 `skills/`），既可以一整套全装，也可以按项目需要只挑某几类来用。
 
 ---
@@ -9,7 +9,7 @@
 
 ```text
 skills/
-├── ai-workflow/      # 1. AI 协作、提示词与工程流程（8 个）
+├── ai-workflow/      # 1. AI 协作、提示词与工程流程（9 个）
 ├── matt-pocock/      # 2. Matt Pocock 研发方法论全家桶（36 个）
 ├── obsidian/         # 3. Obsidian 笔记、画布与学习库（7 个）
 ├── ocr/              # 4. PDF 解析与 OCR 文字识别（4 个）
@@ -18,22 +18,23 @@ skills/
 ├── frontend-ui/      # 7. 前端开发、UI 设计与网页测试（6 个）
 ├── patent/           # 8. 专利检索、分析与交底书（4 个）
 ├── plugins.json      # Antigravity 插件总清单（一次性引入全部 8 类）
-├── skills.json       # 兼容旧版：按目录直接扫描全部 83 个技能
+├── skills.json       # 兼容旧版：按目录直接扫描全部 84 个技能
 ├── upstream.json     # 上游开源仓库映射表（用于自动同步更新）
 └── scripts/          # 上游巡检同步脚本（配合 GitHub Actions 每日提 PR）
 ```
 
 ---
 
-## 二、8 个分类目录 & 83 个技能大白话清单
+## 二、8 个分类目录 & 84 个技能大白话清单
 
-### 1. `ai-workflow/` —— AI 协作、提示词与工程流程（8 个）
+### 1. `ai-workflow/` —— AI 协作、提示词与工程流程（9 个）
 > 管“AI 怎么干活、怎么拆任务、怎么查 Bug、怎么写测试计划”的总控与流程工具。
 
 | 技能名 | 大白话说明（它是干嘛的） |
 | :--- | :--- |
 | `matt-prompt-router` | **【自研总控路由】** 只要调用 Matt 技能或 `task-relay-planner`，先自动翻速查表填参数，再按“每次只问 1 题 + 给推荐答案”的纪律带你走流程 |
 | `task-relay-planner` | **【自研多 Agent 派单】** 让 AGY 当总策划和审核官，通过 `task-relay-mcp` 把任务拆好派给 `muse.ai` 去干，干完再验收或打回返工 |
+| `tencent-cloud-server-ops` | **【自研腾讯云运维】** 通过腾讯云官方 MCP（CVM/TAT）与 `tccli` 管理 CVM / 轻量应用服务器，支持免 SSH 远程执行命令与安全防误操作护栏 |
 | `prompt-optimizer` | 帮你把写得比较糙的提示词改写、补全上下文，变成高质量指令 |
 | `writing-plans` | 遇到多步骤复杂开发任务时，先写清楚分步实施计划再动手写代码 |
 | `systematic-debugging` | 遇到 Bug 或测试报错先别瞎猜，按系统化排错步骤定位根因 |
@@ -193,7 +194,7 @@ skills/
 请帮我全局安装 https://github.com/LITMIC188/skills.git 里的全部 Skills：
 1. 将仓库克隆到我本机的 ~/code/skills（如果已存在则 git pull 更新）；
 2. 把 ~/code/skills/*/skills/* 下的所有技能目录软链接到你当前客户端的全局 skills 目录（Claude Code 为 ~/.claude/skills/，Codex 为 ~/.codex/skills/，Cursor 为 ~/.cursor/skills/）；
-3. 统计并确认全部 83 个技能都已正确链接、可被自动发现。
+3. 统计并确认全部 84 个技能都已正确链接、可被自动发现。
 ```
 
 #### 发给 AI 挂载到当前项目（Git Submodule）的口令
@@ -250,7 +251,7 @@ agy plugin install ~/code/skills/obsidian
 
 Claude Code 支持全局目录 `~/.claude/skills/`（也支持在启动时用 `--plugin-dir` 加载单个插件）。
 
-**1. 一次性把全部 83 个技能软链接到全局（macOS / Linux）：**
+**1. 一次性把全部 84 个技能软链接到全局（macOS / Linux）：**
 ```bash
 mkdir -p ~/.claude/skills
 for d in ~/code/skills/*/skills/*/; do
