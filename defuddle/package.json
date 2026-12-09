@@ -1,0 +1,9 @@
+{
+  "name": "defuddle-skill-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned local CLI runtime for this skill",
+  "dependencies": {
+    "defuddle": "0.19.4"
+  }
+}

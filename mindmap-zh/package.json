@@ -1,0 +1,9 @@
+{
+  "name": "mindmap-zh-skill-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned local CLI runtime for this skill",
+  "dependencies": {
+    "markmap-cli": "0.18.12"
+  }
+}
