@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "path": ".",
+      "include_only": [
+        "ai-workflow",
+        "documents",
+        "frontend-ui",
+        "matt-pocock",
+        "nas-zspace",
+        "obsidian",
+        "ocr",
+        "patent"
+      ]
+    }
+  ]
+}

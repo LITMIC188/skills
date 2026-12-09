@@ -1,28 +1,28 @@
 {
   "entries": [
     {
-      "path": "matt-pocock"
+      "path": "ai-workflow/skills"
     },
     {
-      "path": "obsidian"
+      "path": "documents/skills"
     },
     {
-      "path": "ocr"
+      "path": "frontend-ui/skills"
     },
     {
-      "path": "documents"
+      "path": "matt-pocock/skills"
     },
     {
-      "path": "nas-zspace"
+      "path": "nas-zspace/skills"
     },
     {
-      "path": "patent"
+      "path": "obsidian/skills"
     },
     {
-      "path": "frontend-ui"
+      "path": "ocr/skills"
     },
     {
-      "path": "ai-workflow"
+      "path": "patent/skills"
     }
   ]
 }

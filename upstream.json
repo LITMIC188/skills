@@ -2,91 +2,175 @@
   "version": 1,
   "description": "Upstream GitHub skill sources mapped to local categorized directories in LITMIC188/skills.",
   "protected": [
-    "ai-workflow/matt-prompt-router",
-    "ai-workflow/task-relay-planner",
-    "frontend-ui/web-design"
+    "ai-workflow/skills/matt-prompt-router",
+    "ai-workflow/skills/task-relay-planner",
+    "frontend-ui/skills/web-design"
   ],
   "sources": [
     {
       "repo": "mattpocock/skills",
       "branch": "main",
       "mappings": [
-        { "src": "skills/engineering/*", "dest": "matt-pocock/{name}" },
-        { "src": "skills/in-progress/chief-of-staff", "dest": "matt-pocock/chief-of-staff" },
-        { "src": "skills/in-progress/loop-me", "dest": "matt-pocock/loop-me" },
-        { "src": "skills/in-progress/setup-ts-deep-modules", "dest": "matt-pocock/setup-ts-deep-modules" },
-        { "src": "skills/in-progress/writing-beats", "dest": "matt-pocock/writing-beats" },
-        { "src": "skills/in-progress/writing-fragments", "dest": "matt-pocock/writing-fragments" },
-        { "src": "skills/in-progress/writing-shape", "dest": "matt-pocock/writing-shape" },
-        { "src": "skills/misc/migrate-to-shoehorn", "dest": "matt-pocock/migrate-to-shoehorn" },
-        { "src": "skills/misc/scaffold-exercises", "dest": "matt-pocock/scaffold-exercises" },
-        { "src": "skills/misc/setup-pre-commit", "dest": "matt-pocock/setup-pre-commit" },
-        { "src": "skills/productivity/*", "dest": "matt-pocock/{name}" }
+        {
+          "src": "skills/engineering/*",
+          "dest": "matt-pocock/skills/{name}"
+        },
+        {
+          "src": "skills/in-progress/chief-of-staff",
+          "dest": "matt-pocock/skills/chief-of-staff"
+        },
+        {
+          "src": "skills/in-progress/loop-me",
+          "dest": "matt-pocock/skills/loop-me"
+        },
+        {
+          "src": "skills/in-progress/setup-ts-deep-modules",
+          "dest": "matt-pocock/skills/setup-ts-deep-modules"
+        },
+        {
+          "src": "skills/in-progress/writing-beats",
+          "dest": "matt-pocock/skills/writing-beats"
+        },
+        {
+          "src": "skills/in-progress/writing-fragments",
+          "dest": "matt-pocock/skills/writing-fragments"
+        },
+        {
+          "src": "skills/in-progress/writing-shape",
+          "dest": "matt-pocock/skills/writing-shape"
+        },
+        {
+          "src": "skills/misc/migrate-to-shoehorn",
+          "dest": "matt-pocock/skills/migrate-to-shoehorn"
+        },
+        {
+          "src": "skills/misc/scaffold-exercises",
+          "dest": "matt-pocock/skills/scaffold-exercises"
+        },
+        {
+          "src": "skills/misc/setup-pre-commit",
+          "dest": "matt-pocock/skills/setup-pre-commit"
+        },
+        {
+          "src": "skills/productivity/*",
+          "dest": "matt-pocock/skills/{name}"
+        }
       ]
     },
     {
       "repo": "kepano/obsidian-skills",
       "branch": "main",
       "mappings": [
-        { "src": "plugins/obsidian/skills/defuddle", "dest": "obsidian/defuddle" },
-        { "src": "plugins/obsidian/skills/json-canvas", "dest": "obsidian/json-canvas" },
-        { "src": "plugins/obsidian/skills/obsidian-bases", "dest": "obsidian/obsidian-bases" },
-        { "src": "plugins/obsidian/skills/obsidian-cli", "dest": "obsidian/obsidian-cli" },
-        { "src": "plugins/obsidian/skills/obsidian-markdown", "dest": "obsidian/obsidian-markdown" },
-        { "src": "plugins/obsidian/skills/knap", "dest": "documents/knap" }
+        {
+          "src": "plugins/obsidian/skills/defuddle",
+          "dest": "obsidian/skills/defuddle"
+        },
+        {
+          "src": "plugins/obsidian/skills/json-canvas",
+          "dest": "obsidian/skills/json-canvas"
+        },
+        {
+          "src": "plugins/obsidian/skills/obsidian-bases",
+          "dest": "obsidian/skills/obsidian-bases"
+        },
+        {
+          "src": "plugins/obsidian/skills/obsidian-cli",
+          "dest": "obsidian/skills/obsidian-cli"
+        },
+        {
+          "src": "plugins/obsidian/skills/obsidian-markdown",
+          "dest": "obsidian/skills/obsidian-markdown"
+        },
+        {
+          "src": "plugins/obsidian/skills/knap",
+          "dest": "documents/skills/knap"
+        }
       ]
     },
     {
       "repo": "skyzhao1223/zspace-cli",
       "branch": "main",
       "mappings": [
-        { "src": "skills/*", "dest": "nas-zspace/{name}" }
+        {
+          "src": "skills/*",
+          "dest": "nas-zspace/skills/{name}"
+        }
       ]
     },
     {
       "repo": "anthropics/skills",
       "branch": "main",
       "mappings": [
-        { "src": "skills/docx", "dest": "documents/docx" },
-        { "src": "skills/xlsx", "dest": "documents/xlsx" },
-        { "src": "skills/frontend-design", "dest": "frontend-ui/frontend-design" },
-        { "src": "skills/webapp-testing", "dest": "frontend-ui/webapp-testing" }
+        {
+          "src": "skills/docx",
+          "dest": "documents/skills/docx"
+        },
+        {
+          "src": "skills/xlsx",
+          "dest": "documents/skills/xlsx"
+        },
+        {
+          "src": "skills/frontend-design",
+          "dest": "frontend-ui/skills/frontend-design"
+        },
+        {
+          "src": "skills/webapp-testing",
+          "dest": "frontend-ui/skills/webapp-testing"
+        }
       ]
     },
     {
       "repo": "obra/superpowers",
       "branch": "main",
       "mappings": [
-        { "src": "skills/systematic-debugging", "dest": "ai-workflow/systematic-debugging" },
-        { "src": "skills/writing-plans", "dest": "ai-workflow/writing-plans" }
+        {
+          "src": "skills/systematic-debugging",
+          "dest": "ai-workflow/skills/systematic-debugging"
+        },
+        {
+          "src": "skills/writing-plans",
+          "dest": "ai-workflow/skills/writing-plans"
+        }
       ]
     },
     {
       "repo": "opendatalab/MinerU-Document-Explorer",
       "branch": "main",
       "mappings": [
-        { "src": "skills/mineru-document-explorer", "dest": "ocr/mineru-document-explorer" }
+        {
+          "src": "skills/mineru-document-explorer",
+          "dest": "ocr/skills/mineru-document-explorer"
+        }
       ]
     },
     {
       "repo": "vercel-labs/agent-skills",
       "branch": "main",
       "mappings": [
-        { "src": "skills/react-best-practices", "dest": "frontend-ui/react-best-practices" }
+        {
+          "src": "skills/react-best-practices",
+          "dest": "frontend-ui/skills/react-best-practices"
+        }
       ]
     },
     {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
       "branch": "main",
       "mappings": [
-        { "src": ".claude/skills/ui-ux-pro-max", "dest": "frontend-ui/ui-ux-pro-max" }
+        {
+          "src": ".claude/skills/ui-ux-pro-max",
+          "dest": "frontend-ui/skills/ui-ux-pro-max"
+        }
       ]
     },
     {
       "repo": "shadcn-ui/ui",
       "branch": "main",
       "mappings": [
-        { "src": "skills/shadcn", "dest": "frontend-ui/shadcn" }
+        {
+          "src": "skills/shadcn",
+          "dest": "frontend-ui/skills/shadcn"
+        }
       ]
     }
   ]
