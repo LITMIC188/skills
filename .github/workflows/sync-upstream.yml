@@ -1,0 +1,44 @@
+name: Sync Upstream Skills
+
+on:
+  schedule:
+    # Run daily at 02:00 UTC (10:00 Asia/Shanghai)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync upstream skill repositories
+        run: python3 scripts/sync_upstream.py --summary-file /tmp/sync_summary.md
+
+      - name: Read sync summary
+        id: summary
+        run: |
+          {
+            echo 'body<<EOF'
+            cat /tmp/sync_summary.md
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create Pull Request if changes detected
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(sync): mirror updates from upstream skill repos"
+          title: "chore(sync): mirror updates from upstream skill repos"
+          body: ${{ steps.summary.outputs.body }}
+          branch: chore/sync-upstream-skills
+          delete-branch: true
