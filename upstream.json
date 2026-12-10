@@ -172,6 +172,64 @@
           "dest": "frontend-ui/skills/shadcn"
         }
       ]
+    },
+    {
+      "repo": "GoogleChrome/modern-web-guidance",
+      "branch": "main",
+      "mappings": [
+        {
+          "src": "skills/modern-web-guidance",
+          "dest": "frontend-ui/skills/modern-web-guidance"
+        }
+      ]
+    },
+    {
+      "repo": "heydamir/unslop",
+      "branch": "main",
+      "mappings": [
+        {
+          "src": "skills/unslop",
+          "dest": "frontend-ui/skills/unslop"
+        }
+      ]
+    },
+    {
+      "repo": "cloudflare/security-audit-skill",
+      "branch": "main",
+      "mappings": [
+        {
+          "src": "skills/security-audit",
+          "dest": "ai-workflow/skills/security-audit"
+        }
+      ]
+    },
+    {
+      "repo": "wheresryan22/anatomy",
+      "branch": "main",
+      "mappings": [
+        {
+          "src": ".",
+          "dest": "frontend-ui/skills/anatomy"
+        }
+      ]
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "branch": "main",
+      "mappings": [
+        {
+          "src": "plugins/stitch-build/skills/*",
+          "dest": "stitch/skills/{name}"
+        },
+        {
+          "src": "plugins/stitch-design/skills/*",
+          "dest": "stitch/skills/{name}"
+        },
+        {
+          "src": "plugins/stitch-utilities/skills/*",
+          "dest": "stitch/skills/{name}"
+        }
+      ]
     }
   ]
 }

@@ -23,6 +23,9 @@
     },
     {
       "path": "patent/skills"
+    },
+    {
+      "path": "stitch/skills"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # 个人 AI Skills 技能库（插件化分级版）
 
-这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 8 个大类、82 个技能**。  
+这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 9 个大类、102 个技能**。  
 每个大类都已经做成了标准的 **Antigravity 插件（Plugin）** 结构（里面有 `plugin.json` 和 `skills/`），既可以一整套全装，也可以按项目需要只挑某几类来用。
 
 ---
@@ -9,25 +9,26 @@
 
 ```text
 skills/
-├── ai-workflow/      # 1. AI 协作、提示词与工程流程（9 个）
+├── ai-workflow/      # 1. AI 协作、提示词、安全审计与工程流程（10 个）
 ├── matt-pocock/      # 2. Matt Pocock 研发方法论全家桶（36 个）
 ├── obsidian/         # 3. Obsidian 笔记、画布与学习库（7 个）
 ├── ocr/              # 4. PDF 解析与 OCR 文字识别（4 个）
 ├── documents/        # 5. Word/Excel/流程图/思维导图/论文（6 个）
 ├── nas-zspace/       # 6. 极空间 NAS 与文件整理（11 个）
-├── frontend-ui/      # 7. 前端开发、UI 设计与网页测试（5 个）
+├── frontend-ui/      # 7. 前端开发、UI 设计、交互插画与网页测试（8 个）
 ├── patent/           # 8. 专利检索、分析与交底书（4 个）
-├── plugins.json      # Antigravity 插件总清单（一次性引入全部 8 类）
-├── skills.json       # 兼容旧版：按目录直接扫描全部 82 个技能
+├── stitch/           # 9. Google Stitch 设计系统与代码生成套件（16 个）
+├── plugins.json      # Antigravity 插件总清单（一次性引入全部 9 类）
+├── skills.json       # 兼容旧版：按目录直接扫描全部 102 个技能
 ├── upstream.json     # 上游开源仓库映射表（用于自动同步更新）
 └── scripts/          # 上游巡检同步脚本（配合 GitHub Actions 每日提 PR）
 ```
 
 ---
 
-## 二、8 个分类目录 & 82 个技能大白话清单
+## 二、9 个分类目录 & 102 个技能大白话清单
 
-### 1. `ai-workflow/` —— AI 协作、提示词与工程流程（9 个）
+### 1. `ai-workflow/` —— AI 协作、提示词、安全审计与工程流程（10 个）
 > 管“AI 怎么干活、怎么拆任务、怎么查 Bug、怎么写测试计划”的总控与流程工具。
 
 | 技能名 | 大白话说明（它是干嘛的） |
@@ -41,6 +42,7 @@ skills/
 | `testing-strategy` | 帮你设计测试策略（测什么、怎么测、用单测还是集成测试） |
 | `sdlc-requirements-traceability` | 建立和审计“需求 → 设计 → 任务 → 代码 → 测试”的全链路追踪关系（RTM） |
 | `fmea-analysis` | 做失效模式与影响分析（FMEA），提前排查系统或流程里可能出事的风险点 |
+| `security-audit` | Cloudflare 开源代码安全审计框架：支持全库分片审查、PR Diff 审查与六阶段深度安全验证 |
 
 ---
 
@@ -148,13 +150,16 @@ skills/
 
 ---
 
-### 7. `frontend-ui/` —— 前端开发、UI 设计与网页测试（5 个）
-> 做网页、选组件、调 UI 审美、优化 React 性能和自动化测试网页。
+### 7. `frontend-ui/` —— 前端开发、UI 设计、交互插画与网页测试（8 个）
+> 做网页、选组件、调 UI 审美、采用现代 Web 标准、绘制交互式等距技术插画与自动化测试网页。
 
 | 技能名 | 大白话说明（它是干嘛的） |
 | :--- | :--- |
 | `frontend-design` | 提升前端审美，避免做出千篇一律的“AI 模板味”界面 |
 | `ui-ux-pro-max` | 全方位 UI/UX 设计智能库（配色、字体、布局、多端交互规范） |
+| `unslop` | 专治“AI 模板味/vibecoded”界面，清理廉价发光、紫色渐变与堆砌文案，打磨成克制的专业 UI |
+| `modern-web-guidance` | Google Chrome 联合 MDN 等团队维护的现代 Web 平台最佳实践（269 项现代 HTML/CSS/JS 原生特性） |
+| `anatomy` | 把技术概念转化为交互式等距机械剖面插画（纯 SVG + WebGL 着色器 + 动态 3D 效果） |
 | `react-best-practices` | Vercel 出品的 React / Next.js 性能优化宝典（40+ 条消除请求瀑布与包体积优化规则） |
 | `shadcn` | 管理 shadcn/ui 组件库（搜索、安装、定制样式与排错） |
 | `webapp-testing` | 用 Playwright 自动打开本地网页点一点、测功能、抓报错和截图验证 |
@@ -173,6 +178,30 @@ skills/
 
 ---
 
+### 9. `stitch/` —— Google Stitch 设计系统与代码生成套件（16 个）
+> 来自官方 `google-labs-code/stitch-skills`，覆盖“提示词增强 → Stitch 界面生成/设计系统管理 → React / RN / Dashboard / Remotion 代码导出”全链路。
+
+| 技能名 | 大白话说明（它是干嘛的） |
+| :--- | :--- |
+| `generate-design` | 通过 Stitch MCP 从文本或参考图生成新界面、按设计 Token 编辑界面并输出多版本变体 |
+| `code-to-design` | 把现有前端代码（Vite/React/Vue/Angular）提取为静态 HTML 与设计系统并反向导入 Stitch |
+| `extract-static-html` | 从已构建的 Web 应用或 React 组件提取内联 CSS/图片的自包含静态 HTML |
+| `extract-design-md` | 从现有项目或设计稿中提取并生成结构化的 `DESIGN.md` 设计规范 |
+| `manage-design-system` | 通过 Stitch MCP 创建、更新、检索并将 Design System 应用到具体界面 |
+| `upload-to-stitch` | 将本地图片、原型稿、静态 HTML 或设计文档上传到 Stitch 项目 |
+| `react-components` | 将 Stitch 设计稿转化为模块化 Vite + React 组件，或同步更新既有组件 |
+| `react-native` | 将 Stitch HTML 设计稿转化为 React Native（StyleSheet）原生组件 |
+| `react-vite-dashboard` | 将 Stitch 设计稿转化为生产级 React + Vite 仪表盘（含 TanStack Query 与设计 Token） |
+| `shadcn-ui` | 结合 Stitch 工作流集成与定制 shadcn/ui 组件库的专项指南 |
+| `remotion` | 基于 Stitch 项目用 Remotion 自动生成带转场、缩放与字幕的产品演示视频 |
+| `design-md` | 分析 Stitch 项目并沉淀为语义化的 `DESIGN.md` 设计系统文档 |
+| `site-md` | 将项目需求与页面架构汇总为 Stitch Build Loop 使用的 `SITE.md` 站点宪章 |
+| `enhance-prompt` | 把模糊的 UI 想法润色为 Stitch 优化提示词，补齐 UI/UX 关键词与设计上下文 |
+| `stitch-loop` | 用自主接力循环（baton-passing loop）在 Stitch 中持续迭代构建完整网站 |
+| `taste-design` | 为 Google Stitch 生成高审美、去模板化的 `DESIGN.md`（严格字体与视觉规范） |
+
+---
+
 ## 三、各平台安装方案（Antigravity / Claude Code / Codex / Cursor）
 
 ### 零动手：直接发给 AI 帮你自动安装（复制即用）
@@ -184,7 +213,7 @@ skills/
 请帮我全局安装 https://github.com/LITMIC188/skills.git 里的全部插件：
 1. 将仓库克隆到我本机的 ~/code/skills（如果目录已存在则执行 git pull 更新到最新 main）；
 2. 读取或更新我本机的 ~/.gemini/config/plugins.json，在 inherits 中接入 ~/code/skills/plugins.json（保留原有其他配置，不要直接覆盖）；
-3. 核对 8 个分类插件（ai-workflow、matt-pocock、obsidian、ocr、documents、nas-zspace、frontend-ui、patent）和 SKILL.md 是否完整可用，最后告诉我怎么按需禁用暂时不用的插件。
+3. 核对 9 个分类插件（ai-workflow、matt-pocock、obsidian、ocr、documents、nas-zspace、frontend-ui、patent、stitch）和 SKILL.md 是否完整可用，最后告诉我怎么按需禁用暂时不用的插件。
 ```
 
 #### 发给本机 Claude Code / Codex / Cursor 的一键安装口令
@@ -192,7 +221,7 @@ skills/
 请帮我全局安装 https://github.com/LITMIC188/skills.git 里的全部 Skills：
 1. 将仓库克隆到我本机的 ~/code/skills（如果已存在则 git pull 更新）；
 2. 把 ~/code/skills/*/skills/* 下的所有技能目录软链接到你当前客户端的全局 skills 目录（Claude Code 为 ~/.claude/skills/，Codex 为 ~/.codex/skills/，Cursor 为 ~/.cursor/skills/）；
-3. 统计并确认全部 82 个技能都已正确链接、可被自动发现。
+3. 统计并确认全部 102 个技能都已正确链接、可被自动发现。
 ```
 
 #### 发给 AI 挂载到当前项目（Git Submodule）的口令
@@ -204,7 +233,7 @@ skills/
 
 > [!NOTE] 手动安装先看懂一条核心原则
 > Antigravity 可以直接识别本仓库的 **Plugin 插件结构**（`<分类>/plugin.json` + `<分类>/skills/<技能>`）；  
-> 而 **Claude Code / Codex / Cursor** 默认只扫一层 `<技能名>/SKILL.md`。所以跨平台最省心的做法是：**把本仓库克隆到一个固定位置，再用一行命令把 8 个分类里的技能“软链接”过去**（软链接不占双份空间，`git pull` 后全平台同步更新）。
+> 而 **Claude Code / Codex / Cursor** 默认只扫一层 `<技能名>/SKILL.md`。所以跨平台最省心的做法是：**把本仓库克隆到一个固定位置，再用一行命令把 9 个分类里的技能“软链接”过去**（软链接不占双份空间，`git pull` 后全平台同步更新）。
 
 ### 第 0 步：先找个固定目录把仓库拉下来
 
@@ -222,7 +251,7 @@ git clone https://github.com/LITMIC188/skills.git "$HOME\code\skills"
 
 ### 方案 A：Antigravity（AGY）—— 原生插件接入（最推荐）
 
-**方式 1：全局生效（所有项目自动加载全部 8 个插件）**  
+**方式 1：全局生效（所有项目自动加载全部 9 个插件）**  
 编辑本机 `~/.gemini/config/plugins.json`（Windows 在 `C:\Users\<你的用户名>\.gemini\config\plugins.json`）：
 ```json
 {
@@ -249,7 +278,7 @@ agy plugin install ~/code/skills/obsidian
 
 Claude Code 支持全局目录 `~/.claude/skills/`（也支持在启动时用 `--plugin-dir` 加载单个插件）。
 
-**1. 一次性把全部 82 个技能软链接到全局（macOS / Linux）：**
+**1. 一次性把全部 102 个技能软链接到全局（macOS / Linux）：**
 ```bash
 mkdir -p ~/.claude/skills
 for d in ~/code/skills/*/skills/*/; do
@@ -323,7 +352,7 @@ git submodule add https://github.com/LITMIC188/skills.git .agents/plugins
 git commit -m "chore: mount LITMIC188/skills plugins as submodule"
 git push
 ```
-> 挂载到 `.agents/plugins` 后，Antigravity 打开该项目时会自动识别里面的 8 个插件（云端和本机都能直接用）。
+> 挂载到 `.agents/plugins` 后，Antigravity 打开该项目时会自动识别里面的 9 个插件（云端和本机都能直接用）。
 
 ### 2. 在其他电脑拉取已经挂好 Submodule 的项目
 如果直接 `git clone`，`.agents/plugins` 目录默认是空的，记得加 `--recursive`：
@@ -358,6 +387,6 @@ done
 ## 五、上游自动镜像更新说明
 
 本仓库已配置 GitHub Actions（[.github/workflows/sync-upstream.yml](.github/workflows/sync-upstream.yml)）：
-- 每天北京时间 `10:00` 自动检查 [upstream.json](upstream.json) 中登记的 9 个上游开源仓库；
+- 每天北京时间 `10:00` 自动检查 [upstream.json](upstream.json) 中登记的 14 个上游开源仓库；
 - 有更新时会自动提 Pull Request 到 `main`，审核点一下 Merge 即可完成同步；
 - 自研技能（如 `matt-prompt-router`、`task-relay-planner`、`tencent-cloud-server-ops`）已列入 `protected` 保护名单，不会被上游覆盖。
