@@ -4,8 +4,7 @@
   "protected": [
     "ai-workflow/skills/matt-prompt-router",
     "ai-workflow/skills/task-relay-planner",
-    "ai-workflow/skills/tencent-cloud-server-ops",
-    "frontend-ui/skills/web-design"
+    "ai-workflow/skills/tencent-cloud-server-ops"
   ],
   "sources": [
     {

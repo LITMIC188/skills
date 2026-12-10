@@ -1,6 +1,6 @@
 # 个人 AI Skills 技能库（插件化分级版）
 
-这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 8 个大类、84 个技能**。  
+这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 8 个大类、82 个技能**。  
 每个大类都已经做成了标准的 **Antigravity 插件（Plugin）** 结构（里面有 `plugin.json` 和 `skills/`），既可以一整套全装，也可以按项目需要只挑某几类来用。
 
 ---
@@ -13,19 +13,19 @@ skills/
 ├── matt-pocock/      # 2. Matt Pocock 研发方法论全家桶（36 个）
 ├── obsidian/         # 3. Obsidian 笔记、画布与学习库（7 个）
 ├── ocr/              # 4. PDF 解析与 OCR 文字识别（4 个）
-├── documents/        # 5. Word/Excel/流程图/思维导图/论文（7 个）
+├── documents/        # 5. Word/Excel/流程图/思维导图/论文（6 个）
 ├── nas-zspace/       # 6. 极空间 NAS 与文件整理（11 个）
-├── frontend-ui/      # 7. 前端开发、UI 设计与网页测试（6 个）
+├── frontend-ui/      # 7. 前端开发、UI 设计与网页测试（5 个）
 ├── patent/           # 8. 专利检索、分析与交底书（4 个）
 ├── plugins.json      # Antigravity 插件总清单（一次性引入全部 8 类）
-├── skills.json       # 兼容旧版：按目录直接扫描全部 84 个技能
+├── skills.json       # 兼容旧版：按目录直接扫描全部 82 个技能
 ├── upstream.json     # 上游开源仓库映射表（用于自动同步更新）
 └── scripts/          # 上游巡检同步脚本（配合 GitHub Actions 每日提 PR）
 ```
 
 ---
 
-## 二、8 个分类目录 & 84 个技能大白话清单
+## 二、8 个分类目录 & 82 个技能大白话清单
 
 ### 1. `ai-workflow/` —— AI 协作、提示词与工程流程（9 个）
 > 管“AI 怎么干活、怎么拆任务、怎么查 Bug、怎么写测试计划”的总控与流程工具。
@@ -115,7 +115,7 @@ skills/
 
 ---
 
-### 5. `documents/` —— 文档处理、图表与论文（7 个）
+### 5. `documents/` —— 文档处理、图表与论文（6 个）
 > 日常办公文档、表格、画图和学术论文处理。
 
 | 技能名 | 大白话说明（它是干嘛的） |
@@ -123,7 +123,6 @@ skills/
 | `docx` | 读写、创建和编辑 Word 文档（`.docx`）及套用模板 |
 | `xlsx` | 创建、读取、清洗和分析 Excel 表格（`.xlsx`）及公式图表 |
 | `drawio` | 用纯文本/YAML 工作流生成、修改和导出 draw.io 架构图、流程图、网络拓扑图 |
-| `mindmap` | 把文件、网页或一段话一键生成可交互的 Markmap 思维导图（英文版） |
 | `mindmap-zh` | 把文件、网页或一段话一键生成可交互的 Markmap 思维导图（中文版） |
 | `knap` | 用 Knap 模板引擎把结构化数据渲染成规范的 Markdown 文档 |
 | `paper-analysis-assistant` | 一键下载 arXiv 论文，自动生成词频分析、双人播客脚本、交互网页、PPT 与总结图 |
@@ -149,12 +148,11 @@ skills/
 
 ---
 
-### 7. `frontend-ui/` —— 前端开发、UI 设计与网页测试（6 个）
+### 7. `frontend-ui/` —— 前端开发、UI 设计与网页测试（5 个）
 > 做网页、选组件、调 UI 审美、优化 React 性能和自动化测试网页。
 
 | 技能名 | 大白话说明（它是干嘛的） |
 | :--- | :--- |
-| `web-design` | **【自研】** 专门用于响应“设计网页 / 设计网站 / 设计工作台布局”的定制网页设计规范 |
 | `frontend-design` | 提升前端审美，避免做出千篇一律的“AI 模板味”界面 |
 | `ui-ux-pro-max` | 全方位 UI/UX 设计智能库（配色、字体、布局、多端交互规范） |
 | `react-best-practices` | Vercel 出品的 React / Next.js 性能优化宝典（40+ 条消除请求瀑布与包体积优化规则） |
@@ -194,7 +192,7 @@ skills/
 请帮我全局安装 https://github.com/LITMIC188/skills.git 里的全部 Skills：
 1. 将仓库克隆到我本机的 ~/code/skills（如果已存在则 git pull 更新）；
 2. 把 ~/code/skills/*/skills/* 下的所有技能目录软链接到你当前客户端的全局 skills 目录（Claude Code 为 ~/.claude/skills/，Codex 为 ~/.codex/skills/，Cursor 为 ~/.cursor/skills/）；
-3. 统计并确认全部 84 个技能都已正确链接、可被自动发现。
+3. 统计并确认全部 82 个技能都已正确链接、可被自动发现。
 ```
 
 #### 发给 AI 挂载到当前项目（Git Submodule）的口令
@@ -251,7 +249,7 @@ agy plugin install ~/code/skills/obsidian
 
 Claude Code 支持全局目录 `~/.claude/skills/`（也支持在启动时用 `--plugin-dir` 加载单个插件）。
 
-**1. 一次性把全部 84 个技能软链接到全局（macOS / Linux）：**
+**1. 一次性把全部 82 个技能软链接到全局（macOS / Linux）：**
 ```bash
 mkdir -p ~/.claude/skills
 for d in ~/code/skills/*/skills/*/; do
@@ -362,4 +360,4 @@ done
 本仓库已配置 GitHub Actions（[.github/workflows/sync-upstream.yml](.github/workflows/sync-upstream.yml)）：
 - 每天北京时间 `10:00` 自动检查 [upstream.json](upstream.json) 中登记的 9 个上游开源仓库；
 - 有更新时会自动提 Pull Request 到 `main`，审核点一下 Merge 即可完成同步；
-- 自研技能（如 `matt-prompt-router`、`task-relay-planner`、`web-design`）已列入 `protected` 保护名单，不会被上游覆盖。
+- 自研技能（如 `matt-prompt-router`、`task-relay-planner`、`tencent-cloud-server-ops`）已列入 `protected` 保护名单，不会被上游覆盖。
