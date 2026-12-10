@@ -4,7 +4,8 @@
   "protected": [
     "ai-workflow/skills/matt-prompt-router",
     "ai-workflow/skills/task-relay-planner",
-    "ai-workflow/skills/tencent-cloud-server-ops"
+    "ai-workflow/skills/tencent-cloud-server-ops",
+    "obsidian/skills/obsidian-mind"
   ],
   "sources": [
     {
@@ -228,6 +229,24 @@
         {
           "src": "plugins/stitch-utilities/skills/*",
           "dest": "stitch/skills/{name}"
+        }
+      ]
+    },
+    {
+      "repo": "breferrari/obsidian-mind",
+      "branch": "main",
+      "mappings": [
+        {
+          "src": ".claude/skills/excalidraw-diagram",
+          "dest": "obsidian/skills/excalidraw-diagram"
+        },
+        {
+          "src": ".claude/skills/mermaid-visualizer",
+          "dest": "obsidian/skills/mermaid-visualizer"
+        },
+        {
+          "src": ".claude/skills/qmd",
+          "dest": "obsidian/skills/qmd"
         }
       ]
     }

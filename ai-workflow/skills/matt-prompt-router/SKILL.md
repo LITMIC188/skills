@@ -15,7 +15,7 @@ description: >-
 
 # Matt Prompt Router（全局总控路由 · 提示词与 MCP 自动调度）
 
-本技能将 Obsidian 中的三套核心提示词速查库内化为跨设备（云端 + 本机零依赖）可直接读取的参考资料，统一调度 **Matt Skills**、**GitHub Skills 全分类（9 大类 / 102 技能）** 与 **MCPHub 外部工具（8 服务 / 167 工具）**：
+本技能将 Obsidian 中的三套核心提示词速查库内化为跨设备（云端 + 本机零依赖）可直接读取的参考资料，统一调度 **Matt Skills**、**GitHub Skills 全分类（9 大类 / 106 技能）** 与 **MCPHub 外部工具（8 服务 / 167 工具）**：
 
 1. **研发方法论专册**：[references/prompt-cheatsheet.md](./references/prompt-cheatsheet.md)（Matt Skills + `task-relay-planner`）
 2. **MCPHub 外部工具速查库**：[references/mcphub-prompt-cheatsheet.md](./references/mcphub-prompt-cheatsheet.md)（微信、QQ 邮箱、腾讯云轻量/CVM/TAT、GitHub、派单、SkillSpector）

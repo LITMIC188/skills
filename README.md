@@ -1,6 +1,6 @@
 # 个人 AI Skills 技能库（插件化分级版）
 
-这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 9 个大类、102 个技能**。  
+这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 9 个大类、106 个技能**。  
 每个大类都已经做成了标准的 **Antigravity 插件（Plugin）** 结构（里面有 `plugin.json` 和 `skills/`），既可以一整套全装，也可以按项目需要只挑某几类来用。
 
 ---
@@ -11,7 +11,7 @@
 skills/
 ├── ai-workflow/      # 1. AI 协作、提示词、安全审计与工程流程（10 个）
 ├── matt-pocock/      # 2. Matt Pocock 研发方法论全家桶（36 个）
-├── obsidian/         # 3. Obsidian 笔记、画布与学习库（7 个）
+├── obsidian/         # 3. Obsidian 笔记、画布、长期记忆与学习库（11 个）
 ├── ocr/              # 4. PDF 解析与 OCR 文字识别（4 个）
 ├── documents/        # 5. Word/Excel/流程图/思维导图/论文（6 个）
 ├── nas-zspace/       # 6. 极空间 NAS 与文件整理（11 个）
@@ -19,14 +19,14 @@ skills/
 ├── patent/           # 8. 专利检索、分析与交底书（4 个）
 ├── stitch/           # 9. Google Stitch 设计系统与代码生成套件（16 个）
 ├── plugins.json      # Antigravity 插件总清单（一次性引入全部 9 类）
-├── skills.json       # 兼容旧版：按目录直接扫描全部 102 个技能
+├── skills.json       # 兼容旧版：按目录直接扫描全部 106 个技能
 ├── upstream.json     # 上游开源仓库映射表（用于自动同步更新）
 └── scripts/          # 上游巡检同步脚本（配合 GitHub Actions 每日提 PR）
 ```
 
 ---
 
-## 二、9 个分类目录 & 102 个技能大白话清单
+## 二、9 个分类目录 & 106 个技能大白话清单
 
 ### 1. `ai-workflow/` —— AI 协作、提示词、安全审计与工程流程（10 个）
 > 管“AI 怎么干活、怎么拆任务、怎么查 Bug、怎么写测试计划”的总控与流程工具。
@@ -90,8 +90,8 @@ skills/
 
 ---
 
-### 3. `obsidian/` —— Obsidian 笔记、画布与学习库（7 个）
-> 专门读写、管理 Obsidian 知识库和辅助学习的工具。
+### 3. `obsidian/` —— Obsidian 笔记、画布、长期记忆与学习库（11 个）
+> 专门读写、管理 Obsidian 知识库、长期记忆工作流、画图与辅助学习的工具。
 
 | 技能名 | 大白话说明（它是干嘛的） |
 | :--- | :--- |
@@ -99,6 +99,10 @@ skills/
 | `obsidian-markdown` | 按 Obsidian 专有语法写笔记（双链 `[[xxx]]`、Callout 折叠块、YAML 属性等） |
 | `obsidian-bases` | 创建和编辑 Obsidian Bases（`.base` 数据库视图、筛选、公式和汇总） |
 | `json-canvas` | 创建和编辑 Obsidian 白板画布文件（`.canvas` 节点、连线、分组） |
+| `excalidraw-diagram` | 将文字内容一键生成 Obsidian `.md`、标准 `.excalidraw` 或带动画顺序的手绘风格图表 |
+| `mermaid-visualizer` | 将文字内容转化为专业 Mermaid 流程图/架构图/时序图，内置防语法报错校验 |
+| `qmd` | 基于 QMD 对 Obsidian 知识库执行本地语义检索，先搜片段再读全文，极省 Token |
+| `obsidian-mind` | **【Obsidian 长期记忆工作流】** 内置 20 个 `om-*` 命令，支持早间启动、头脑转储、1:1 准备、周复盘与知识库体检 |
 | `defuddle` | 把网页正文干净地抓取成 Markdown（去掉广告和侧边栏杂音） |
 | `tutor` | 在 Obsidian StudyVault 学习库里带你做交互式测验、查漏补缺 |
 | `tutor-setup` | 把 PDF、网页或文本资料自动转化成一套 Obsidian StudyVault 学习笔记库 |
@@ -221,7 +225,7 @@ skills/
 请帮我全局安装 https://github.com/LITMIC188/skills.git 里的全部 Skills：
 1. 将仓库克隆到我本机的 ~/code/skills（如果已存在则 git pull 更新）；
 2. 把 ~/code/skills/*/skills/* 下的所有技能目录软链接到你当前客户端的全局 skills 目录（Claude Code 为 ~/.claude/skills/，Codex 为 ~/.codex/skills/，Cursor 为 ~/.cursor/skills/）；
-3. 统计并确认全部 102 个技能都已正确链接、可被自动发现。
+3. 统计并确认全部 106 个技能都已正确链接、可被自动发现。
 ```
 
 #### 发给 AI 挂载到当前项目（Git Submodule）的口令
@@ -278,7 +282,7 @@ agy plugin install ~/code/skills/obsidian
 
 Claude Code 支持全局目录 `~/.claude/skills/`（也支持在启动时用 `--plugin-dir` 加载单个插件）。
 
-**1. 一次性把全部 102 个技能软链接到全局（macOS / Linux）：**
+**1. 一次性把全部 106 个技能软链接到全局（macOS / Linux）：**
 ```bash
 mkdir -p ~/.claude/skills
 for d in ~/code/skills/*/skills/*/; do
@@ -387,7 +391,7 @@ done
 ## 五、上游自动镜像更新说明
 
 本仓库已配置 GitHub Actions（[.github/workflows/sync-upstream.yml](.github/workflows/sync-upstream.yml)）：
-- 每天北京时间 `10:00` 自动检查 [upstream.json](upstream.json) 中登记的 14 个上游开源仓库；
+- 每天北京时间 `10:00` 自动检查 [upstream.json](upstream.json) 中登记的 15 个上游开源仓库；
 - 有更新时会自动提 Pull Request 到 `main`，审核点一下 Merge 即可完成同步；
 - 自研技能（如 `matt-prompt-router`、`task-relay-planner`、`tencent-cloud-server-ops`）已列入 `protected` 保护名单，不会被上游覆盖。
 

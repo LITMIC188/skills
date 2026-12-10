@@ -16,10 +16,10 @@ created: '2026-12-10'
 updated: '2026-12-10'
 ---
 
-# 1. GitHub Skills 全分类提示词速查库（大白话版 · 9 大类 / 102 技能）
+# 1. GitHub Skills 全分类提示词速查库（大白话版 · 9 大类 / 106 技能）
 
 > [!abstract] 先搞懂一件事（`wait-what` 简化说明）
-> 你的 GitHub 仓库 `LITMIC188/skills` 一共装了 **9 套专业干活手册（102 个技能）**。
+> 你的 GitHub 仓库 `LITMIC188/skills` 一共装了 **9 套专业干活手册（106 个技能）**。
 > 你不用背技能名，只要知道自己想干哪类活，**复制下面对应的模板、填好 `[方括号]` 发给 AI**，它就会自动按专业流程把活干漂亮。
 > - **返回总控工作台**：[[00-提示词库总览与工作台]]
 > - **外部工具连接速查**：[[MCPHub-MCP工具提示词速查库]]
@@ -29,7 +29,7 @@ updated: '2026-12-10'
 | :--- | :---: | :--- | :--- |
 | `ai-workflow` | 10 | 管 AI 怎么干活：查漏洞、写计划、排 Bug、派单、运维云主机 | [[#ai-workflow（10 个）\|去看看]] |
 | `matt-pocock` | 36 | 从“聊透需求”到“写代码+审查+复盘”的完整软件工程方法论 | [[Matt-Skills-手动触发提示词速查库\|专册]] |
-| `obsidian` | 7 | 帮你在 Obsidian 里写规范笔记、建数据库表、画白板、建学习库 | [[#obsidian（7 个）\|去看看]] |
+| `obsidian` | 11 | Obsidian 长期记忆工作流（早会/转储/复盘）、规范笔记、Excalidraw/Mermaid/Canvas 画图与 QMD 语义检索 | [[#1.2. `obsidian`（11 个）\|去看看]] |
 | `ocr` | 4 | 专啃难搞的 PDF、扫描件、公式表格和本地文档知识库 | [[#ocr（4 个）\|去看看]] |
 | `documents` | 6 | 办公与画图：Word、Excel、draw.io 架构图、思维导图、论文精读 | [[#documents（6 个）\|去看看]] |
 | `nas-zspace` | 11 | 专治极空间 NAS 和“乱七八糟磁盘目录”的体检、查重与分类归档 | [[#nas-zspace（11 个）\|去看看]] |
@@ -69,12 +69,30 @@ updated: '2026-12-10'
 
 ---
 
-## 1.2. `obsidian`（7 个）
+## 1.2. `obsidian`（11 个）
 
 > [!info] 这一类管什么？
-> 专门侍候你的 Obsidian 知识库：读写检索（`obsidian-cli`）、规范排版与双链（`obsidian-markdown`）、做 `.base` 数据库表（`obsidian-bases`）、画 `.canvas` 白板（`json-canvas`）、干净抓取网页（`defuddle`）、把资料做成交互学习库（`tutor-setup` / `tutor`）。
+> 专门侍候你的 Obsidian 知识库与长期记忆：
+> - **长期记忆工作流**：`obsidian-mind`（内置 20 个 `om-*` 命令：早间启动、头脑转储、会议/1:1、周复盘、知识库整理体检）
+> - **规范写作与视图**：`obsidian-cli`（命令行读写）、`obsidian-markdown`（专有语法）、`obsidian-bases`（`.base` 数据库表）
+> - **可视化画图**：`excalidraw-diagram`（手绘风 Excalidraw 图）、`mermaid-visualizer`（防报错 Mermaid 流程图）、`json-canvas`（`.canvas` 白板）
+> - **语义检索与学习**：`qmd`（本地语义搜索，先搜片段省 Token）、`defuddle`（干净剪藏网页）、`tutor-setup` / `tutor`（建学习库与测验）
 
-### 1.2.1. 规范写笔记 + 联动 Obsidian 插件（`obsidian-cli` + `obsidian-markdown` + `obsidian-bases` + `json-canvas`）
+### 1.2.1. Obsidian 长期记忆与日常工作流（`obsidian-mind`）
+
+```text
+请用 `obsidian-mind` 技能帮我执行 Obsidian 长期记忆工作流：
+- 本次场景：[早间启动 (`om-standup`) / 会后头脑转储 (`om-dump`) / 会议纪要 (`om-meeting`) / 1:1 准备或记录 (`om-prep-1on1` / `om-capture-1on1`) / 每周复盘 (`om-weekly`) / 知识库整理体检 (`om-tidy` / `om-vault-audit`)]
+- 原始素材或背景：[粘贴刚聊完的零散想法、会议要点或留空直接扫描近期笔记]
+请先用 `qmd` 或 `obsidian-cli` 检索已有笔记，遵循我当前的 P.A.R.A 目录结构落盘并补齐双链，涉及批量改动先给我确认清单。
+```
+
+> [!example]- 点我展开极简实操示例
+> ```text
+> 请用 `obsidian-mind` 的头脑转储（`om-dump`）帮我把下面这段会议零散想法整理进 Obsidian，自动关联我已有的项目笔记并提炼待办：……
+> ```
+
+### 1.2.2. 规范写笔记 + 联动 Obsidian 插件（`obsidian-cli` + `obsidian-markdown` + `obsidian-bases` + `json-canvas`）
 
 ```text
 请联合使用 `obsidian-cli` 与 `obsidian-markdown` 技能（需要视图或白板时顺带用 `obsidian-bases` / `json-canvas`）帮我整理笔记：
@@ -88,7 +106,15 @@ updated: '2026-12-10'
 > 请用 `obsidian-cli` 和 `obsidian-markdown` 把我刚才整理的这份清单写成一篇 Obsidian 笔记，顺手配一个 `.base` 检索表方便我按标签筛选。
 > ```
 
-### 1.2.2. 网页干净剪藏 / 把资料变成互动学习库（`defuddle` / `tutor-setup` / `tutor`）
+### 1.2.3. 一键画 Excalidraw 手绘图 / Mermaid 图 / 本地语义检索（`excalidraw-diagram` / `mermaid-visualizer` / `qmd`）
+
+```text
+请用 `[excalidraw-diagram / mermaid-visualizer / qmd]` 技能：
+- 输入内容或搜索问题：[要画成图的文字/流程说明，或想在 Obsidian 里查的历史决策/人物/笔记关键词]
+- 输出要求：[生成 Obsidian `.md` 或标准 `.excalidraw` 手绘图 / 输出防报错 Mermaid 图并嵌入笔记 / 先用 QMD 返回相关片段再按需读全文]
+```
+
+### 1.2.4. 网页干净剪藏 / 把资料变成互动学习库（`defuddle` / `tutor-setup` / `tutor`）
 
 ```text
 请用 `[defuddle / tutor-setup / tutor]` 技能：
