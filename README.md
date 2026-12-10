@@ -390,3 +390,13 @@ done
 - 每天北京时间 `10:00` 自动检查 [upstream.json](upstream.json) 中登记的 14 个上游开源仓库；
 - 有更新时会自动提 Pull Request 到 `main`，审核点一下 Merge 即可完成同步；
 - 自研技能（如 `matt-prompt-router`、`task-relay-planner`、`tencent-cloud-server-ops`）已列入 `protected` 保护名单，不会被上游覆盖。
+
+---
+
+## 六、安全合规与定期扫描说明
+
+本仓库定期使用 NVIDIA [SkillSpector](https://github.com/NVIDIA/SkillSpector) 对全部分类技能进行静态安全体检（提示词注入、敏感凭证访问、危险命令与依赖 CVE）：
+
+- **最近一次全库体检**：2026-12-10（覆盖全部 9 个分类 / 102 个技能），未发现恶意后门或提示词投毒；
+- **依赖漏洞治理**：已通过 `npm audit fix --package-lock-only` 修复 `documents/skills/mindmap-zh` 中的高危依赖 CVE（`markdown-it`、`undici`、`hono`）；
+- **日常准入建议**：新增第三方技能前，建议先运行 `skillspector scan <目标路径或GitHub URL> --no-llm` 做基线体检。
