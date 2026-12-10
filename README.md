@@ -33,7 +33,7 @@ skills/
 
 | 技能名 | 大白话说明（它是干嘛的） |
 | :--- | :--- |
-| `matt-prompt-router` | **【自研总控路由】** 只要调用 Matt 技能或 `task-relay-planner`，先自动翻速查表填参数，再按“每次只问 1 题 + 给推荐答案”的纪律带你走流程 |
+| `matt-prompt-router` | **【自研全局总控路由】** 内置 Matt-Skills、MCPHub（8 服务/167 工具）与 GitHub Skills 全分类三套提示词速查库，自动匹配模板、预填上下文并按安全护栏自动调度对应 Skill 或 MCP 工具 |
 | `task-relay-planner` | **【自研多 Agent 派单】** 让 AGY 当总策划和审核官，通过 `task-relay-mcp` 把任务拆好派给 `muse.ai` 去干，干完再验收或打回返工 |
 | `tencent-cloud-server-ops` | **【自研腾讯云运维】** 通过腾讯云官方 MCP（CVM/TAT）与 `tccli` 管理 CVM / 轻量应用服务器，支持免 SSH 远程执行命令与安全防误操作护栏 |
 | `prompt-optimizer` | 帮你把写得比较糙的提示词改写、补全上下文，变成高质量指令 |
