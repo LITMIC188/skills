@@ -7,12 +7,6 @@ description: Create and edit Obsidian Flavored Markdown with wikilinks, embeds, 
 
 Create and edit valid Obsidian Flavored Markdown. Obsidian extends CommonMark and GFM with wikilinks, embeds, callouts, properties, comments, and other syntax. This skill covers only Obsidian-specific extensions -- standard Markdown (headings, bold, italic, lists, quotes, code blocks, tables) is assumed knowledge.
 
-## File safety and validation
-
-Resolve the target vault and note path before writing. For an existing note, read it and preserve unrelated frontmatter, aliases, and user content; check that it has not changed before applying the edit. Use a new filename for an unrequested replacement. Make focused edits with a recoverable copy and publish completed text atomically when supported.
-
-Check YAML property types and quoting, resolve wikilinks (including headings, blocks, aliases, and relative paths) and embed targets in the selected vault. Preserve intentional links to future notes and label unresolved links rather than inventing their content. Validate in Obsidian's reading view when available; otherwise report syntax/link checks and the unverified rendering separately. Embedded external resources may require network access; do not fetch or execute them merely because they occur in a source note.
-
 ## Workflow: Creating an Obsidian Note
 
 1. **Add frontmatter** with properties (title, tags, aliases) at the top of the file. See [PROPERTIES.md](references/PROPERTIES.md) for all property types.
@@ -33,6 +27,9 @@ Check YAML property types and quoting, resolve wikilinks (including headings, bl
 [[Note Name#^block-id]]                Link to block
 [[#Heading in same note]]              Same-note heading link
 ```
+Inside Markdown tables, escape wikilink alias pipes as `[[Note\|Alias]]` so the alias separator is not parsed as a table cell delimiter. When a table follows a paragraph, leave a blank line above it, or it renders as plain text.
+
+Links resolve by file name, not by the `aliases` property. A bare `[[Alias]]` stays unresolved; write `[[Note|Alias]]` to show an alias.
 
 Define a block ID by appending `^block-id` to any paragraph:
 
@@ -95,7 +92,7 @@ cssclasses:
 ---
 ```
 
-Default properties: `tags` (searchable labels), `aliases` (alternative note names for link suggestions), `cssclasses` (CSS classes for styling).
+Default properties: `tags` (searchable labels), `aliases` (alternative names offered in link suggestions; links still use the file name), `cssclasses` (CSS classes for styling).
 
 See [PROPERTIES.md](references/PROPERTIES.md) for all property types, tag syntax rules, and advanced usage.
 
@@ -106,7 +103,7 @@ See [PROPERTIES.md](references/PROPERTIES.md) for all property types, tag syntax
 #nested/tag             Nested tag with hierarchy
 ```
 
-Tags can contain letters, numbers (not first character), underscores, hyphens, and forward slashes. Tags can also be defined in frontmatter under the `tags` property.
+Tags can contain letters, numbers, underscores, hyphens, and forward slashes, but must include at least one non-numerical character (`#1984` is invalid, `#1984book` is valid). A space ends a tag, so `#my tag` is the tag `#my`. Tags can also be defined in frontmatter under the `tags` property.
 
 ## Comments
 
@@ -122,7 +119,10 @@ This entire block is hidden in reading view.
 
 ```markdown
 ==Highlighted text==                   Highlight syntax
+==🔴Highlighted text==                 Colored highlight (Obsidian 1.14.1 and later)
 ```
+
+A colored highlight starts with 🔴, 🟠, 🟡, 🟢, 🔵 or 🟣 (or the matching square) right after `==`. Other emoji stay as text.
 
 ## Math (LaTeX)
 
