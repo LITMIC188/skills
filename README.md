@@ -1,6 +1,6 @@
 # 个人 AI Skills 技能库（插件化分级版）
 
-这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 9 个大类、106 个技能**。  
+这是一个把常用 AI 技能（Skills）按用途分门别类整理好的仓库，**一共 9 个大类、107 个技能**。  
 每个大类都已经做成了标准的 **Antigravity 插件（Plugin）** 结构（里面有 `plugin.json` 和 `skills/`），既可以一整套全装，也可以按项目需要只挑某几类来用。
 
 ---
@@ -9,7 +9,7 @@
 
 ```text
 skills/
-├── ai-workflow/      # 1. AI 协作、提示词、安全审计与工程流程（10 个）
+├── ai-workflow/      # 1. AI 协作、提示词、安全审计与工程流程（11 个）
 ├── matt-pocock/      # 2. Matt Pocock 研发方法论全家桶（36 个）
 ├── obsidian/         # 3. Obsidian 笔记、画布、长期记忆与学习库（11 个）
 ├── ocr/              # 4. PDF 解析与 OCR 文字识别（4 个）
@@ -19,16 +19,16 @@ skills/
 ├── patent/           # 8. 专利检索、分析与交底书（4 个）
 ├── stitch/           # 9. Google Stitch 设计系统与代码生成套件（16 个）
 ├── plugins.json      # Antigravity 插件总清单（一次性引入全部 9 类）
-├── skills.json       # 兼容旧版：按目录直接扫描全部 106 个技能
+├── skills.json       # 兼容旧版：按目录直接扫描全部 107 个技能
 ├── upstream.json     # 上游开源仓库映射表（用于自动同步更新）
 └── scripts/          # 上游巡检同步脚本（配合 GitHub Actions 每日提 PR）
 ```
 
 ---
 
-## 二、9 个分类目录 & 106 个技能大白话清单
+## 二、9 个分类目录 & 107 个技能大白话清单
 
-### 1. `ai-workflow/` —— AI 协作、提示词、安全审计与工程流程（10 个）
+### 1. `ai-workflow/` —— AI 协作、提示词、安全审计与工程流程（11 个）
 > 管“AI 怎么干活、怎么拆任务、怎么查 Bug、怎么写测试计划”的总控与流程工具。
 
 | 技能名 | 大白话说明（它是干嘛的） |
@@ -36,6 +36,7 @@ skills/
 | `matt-prompt-router` | **【自研全局总控路由】** 内置 Matt-Skills、MCPHub（8 服务/167 工具）与 GitHub Skills 全分类三套提示词速查库，自动匹配模板、预填上下文并按安全护栏自动调度对应 Skill 或 MCP 工具 |
 | `task-relay-planner` | **【自研多 Agent 派单】** 让 AGY 当总策划和审核官，通过 `task-relay-mcp` 把任务拆好派给 `muse.ai` 去干，干完再验收或打回返工 |
 | `tencent-cloud-server-ops` | **【自研腾讯云运维】** 通过腾讯云官方 MCP（CVM/TAT）与 `tccli` 管理 CVM / 轻量应用服务器，支持免 SSH 远程执行命令与安全防误操作护栏 |
+| wedding-release | **【自研项目专属发布（手动限定）】** 绑定 LITMIC188/Wedding 身份守卫：本地构建 → 双端实机截图人工审核 → 推送监听 CI → 轻量机 sudo -u ubuntu 拉取重建并验活 |
 | `prompt-optimizer` | 帮你把写得比较糙的提示词改写、补全上下文，变成高质量指令 |
 | `writing-plans` | 遇到多步骤复杂开发任务时，先写清楚分步实施计划再动手写代码 |
 | `systematic-debugging` | 遇到 Bug 或测试报错先别瞎猜，按系统化排错步骤定位根因 |
