@@ -13,13 +13,13 @@ stage: 02-专业干活手册
 trigger: manual
 has_template: true
 created: '2026-12-10'
-updated: '2026-12-10'
+updated: '2026-12-15'
 ---
 
-# 1. GitHub Skills 全分类提示词速查库（大白话版 · 9 大类 / 106 技能）
+# 1. GitHub Skills 全分类提示词速查库（大白话版 · 9 大类 / 107 技能）
 
 > [!abstract] 先搞懂一件事（`wait-what` 简化说明）
-> 你的 GitHub 仓库 `LITMIC188/skills` 一共装了 **9 套专业干活手册（106 个技能）**。
+> 你的 GitHub 仓库 `LITMIC188/skills` 一共装了 **9 套专业干活手册（107 个技能）**。
 > 你不用背技能名，只要知道自己想干哪类活，**复制下面对应的模板、填好 `[方括号]` 发给 AI**，它就会自动按专业流程把活干漂亮。
 > - **返回总控工作台**：[[00-提示词库总览与工作台]]
 > - **外部工具连接速查**：[[MCPHub-MCP工具提示词速查库]]
@@ -27,7 +27,7 @@ updated: '2026-12-10'
 
 | 分类插件 | 技能数 | 用大白话讲：它是干嘛的？ | 跳转 |
 | :--- | :---: | :--- | :--- |
-| `ai-workflow` | 10 | 管 AI 怎么干活：查漏洞、写计划、排 Bug、派单、运维云主机 | [[#ai-workflow（10 个）\|去看看]] |
+| `ai-workflow` | 11 | 管 AI 怎么干活：查漏洞、写计划、排 Bug、派单、运维云主机、Wedding 专属发布 | [[#1.1. `ai-workflow`（11 个）\|去看看]] |
 | `matt-pocock` | 36 | 从“聊透需求”到“写代码+审查+复盘”的完整软件工程方法论 | [[Matt-Skills-手动触发提示词速查库\|专册]] |
 | `obsidian` | 11 | Obsidian 长期记忆工作流（早会/转储/复盘）、规范笔记、Excalidraw/Mermaid/Canvas 画图与 QMD 语义检索 | [[#1.2. `obsidian`（11 个）\|去看看]] |
 | `ocr` | 4 | 专啃难搞的 PDF、扫描件、公式表格和本地文档知识库 | [[#ocr（4 个）\|去看看]] |
@@ -39,10 +39,10 @@ updated: '2026-12-10'
 
 ---
 
-## 1.1. `ai-workflow`（10 个）
+## 1.1. `ai-workflow`（11 个）
 
 > [!info] 这一类管什么？
-> 管**工程质量和流程纪律**：安全审计（`security-audit`）、腾讯云运维（`tencent-cloud-server-ops`）、多 Agent 派单（`task-relay-planner`）、总控路由（`matt-prompt-router`）、写计划（`writing-plans`）、系统排错（`systematic-debugging`）、测试策略（`testing-strategy`）、风险分析（`fmea-analysis`）、需求追踪（`sdlc-requirements-traceability`）、改提示词（`prompt-optimizer`）。
+> 管**工程质量和流程纪律**：安全审计（`security-audit`）、腾讯云运维（`tencent-cloud-server-ops`）、Wedding 专属发布（`wedding-release` · 手动限定）、多 Agent 派单（`task-relay-planner`）、总控路由（`matt-prompt-router`）、写计划（`writing-plans`）、系统排错（`systematic-debugging`）、测试策略（`testing-strategy`）、风险分析（`fmea-analysis`）、需求追踪（`sdlc-requirements-traceability`）、改提示词（`prompt-optimizer`）。
 
 ### 1.1.1. 代码安全体检（`security-audit`）
 
@@ -66,6 +66,23 @@ updated: '2026-12-10'
 - 相关文件或报错：[路径或报错信息]
 请先用大白话讲清思路和步骤，再输出可直接落地的方案。
 ```
+
+### 1.1.3. Wedding 项目双端截图审核与轻量机发布（`wedding-release` · 仅手动限定）
+
+```text
+请调用 `wedding-release` 技能（/wedding-release），对 `LITMIC188/Wedding` 本次改动执行「本地双端截图审核 → 推送 CI → 轻量机更新验活」完整发布流：
+- 本次改动范围与重点验看页面：[例如：首页电脑端甘特图 + 移动端隐藏验证 / 采购清单编辑联动]
+- 本地预览口令与隔离库：默认使用 `ADMIN_PASSCODE=123456`、`AUTH_SECRET` 与 scratch 隔离 `review.db`
+【硬约束】
+1. 必须先校验当前仓库为 `LITMIC188/Wedding`（否则立即中止）；
+2. 本地 `tsc` + `next build` 后截桌面端（1920×1080）与移动端（390×844）实机图交我确认，未获我回复「确认上线」前严禁 `git push` 或操作线上服务器；
+3. 我确认上线后推送 `origin/main` 并用 `gh run watch` 等 CI 全绿，再在 `lhins-cbnadthm`（`ap-shanghai`）以 `sudo -u ubuntu` 拉取重建 `wedding-web` 并用容器内 `node fetch` 验活 `/api/health` 返回 200。
+```
+
+> [!example]- 点我展开极简实操示例
+> ```text
+> 请用 `/wedding-release` 审核并发布本次 Wedding 首页改动，先在本地截 1920×1080 和 390×844 效果图给我看，我确认后再推 CI 和更新轻量机。
+> ```
 
 ---
 

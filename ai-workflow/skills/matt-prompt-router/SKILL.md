@@ -15,7 +15,7 @@ description: >-
 
 # Matt Prompt Router（全局总控路由 · 提示词与 MCP 自动调度）
 
-本技能将 Obsidian 中的三套核心提示词速查库内化为跨设备（云端 + 本机零依赖）可直接读取的参考资料，统一调度 **Matt Skills**、**GitHub Skills 全分类（9 大类 / 106 技能）** 与 **MCPHub 外部工具（8 服务 / 167 工具）**：
+本技能将 Obsidian 中的三套核心提示词速查库内化为跨设备（云端 + 本机零依赖）可直接读取的参考资料，统一调度 **Matt Skills**、**GitHub Skills 全分类（9 大类 / 107 技能）** 与 **MCPHub 外部工具（8 服务 / 167 工具）**：
 
 1. **研发方法论专册**：[references/prompt-cheatsheet.md](./references/prompt-cheatsheet.md)（Matt Skills + `task-relay-planner`）
 2. **MCPHub 外部工具速查库**：[references/mcphub-prompt-cheatsheet.md](./references/mcphub-prompt-cheatsheet.md)（微信、QQ 邮箱、腾讯云轻量/CVM/TAT、GitHub、派单、SkillSpector）
@@ -53,6 +53,7 @@ description: >-
 - 当任务同时需要“专业手册”与“外部手脚”时，允许自动串联执行，例如：
   - 查/写 Obsidian 笔记 → 联合加载 `obsidian-cli` + `obsidian-markdown`（按需追加 `obsidian-bases` / `json-canvas`）；
   - 腾讯云服务器排查 → 加载 `tencent-cloud-server-ops` + 自动调用 `mcphub` 的 `lighthouse-mcp-server-*` / `tencent-cvm-*` / `tencent-tat-*`；
+  - Wedding 项目审核发布 → 手动加载 `wedding-release`（仅手动触发 + 仓库身份硬守卫）+ `browser` 双端实机截图确认 + `gh run watch` + `mcphub` 的 `lighthouse-mcp-server-execute_command`；
   - 多 Agent 派单 → 加载 `task-relay-planner` + 自动调用 `mcphub` 的 `task-relay-mcp-*`；
   - 接入新技能前体检 → 自动调用 `mcphub` 的 `skillspector-scan_skill`（若云端连 GitHub 超时则自动降级为本机 `skillspector` CLI）；
   - 任务完成需要提醒 → 自动调用 `mcphub` 的 `wechat-notify-mcp-send_wechat_notification`。
