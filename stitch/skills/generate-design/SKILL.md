@@ -32,7 +32,9 @@ variants using Stitch MCP.
 >   `conversation_list` + `conversation_list_messages` or `canvas_list`.
 > - **V1 (`/mcp/v1`):** If your server exposes `list_projects` /
 >   `generate_screen_from_text` instead of `project_list` /
->   `conversation_send_message`, use the V1 calls noted in each step.
+>   `conversation_send_message`, use the V1 calls noted in each step. On timeout,
+>   do **not** retry — follow
+>   [Recover Screens After a Timeout (V1)](#recover-screens-after-a-timeout-v1).
 > - **Legacy V1 projects on `/mcp/v2`:** If `canvas_*`, `file_*`, or
 >   `conversation_*` rejects a project because it is a legacy (non-`DESIGN_V2`)
 >   project, tell the user to open
@@ -52,7 +54,7 @@ user's prompt.
 - **Design System**:
   - **V2**: Call `canvas_list` (or `file_list`) to check if `DESIGN.md` / a
     `DESIGN_SYSTEM` node already exists in the project. If so, reference it via
-    `context_paths: ["DESIGN.md"]` or its node ID in `canvas_node_ids` and do
+    `contextPaths: ["DESIGN.md"]` or its node ID in `canvasNodeIds` and do
     NOT duplicate hex codes or font names in the generation prompt.
   - **V1**: Check via `list_design_systems`. If one exists, pass its `assetId`
     as `designSystem`. If none exists, delegate to the **manage-design-system**
@@ -141,13 +143,13 @@ is not already known.
 
 - **V2 (`/mcp/v2`):** Call `conversation_send_message` with the enhanced prompt
   (include target device form factor such as Desktop/Mobile in `text`, and pass
-  `context_paths: ["DESIGN.md"]` if the project has a `DESIGN.md` file):
+  `contextPaths: ["DESIGN.md"]` if the project has a `DESIGN.md` file):
 
 ```json
 {
-  "project_id": "...",
+  "projectId": "...",
   "text": "[Your Enhanced Prompt]",
-  "context_paths": ["DESIGN.md"]
+  "contextPaths": ["DESIGN.md"]
 }
 ```
 
@@ -163,6 +165,9 @@ is not already known.
 }
 ```
 
+  Keep the new screen's ID from `outputComponents` (`design.screens[].name`) and
+  use it for every later step: the screen may not be in `list_screens` yet.
+
 #### 4. Present AI Feedback
 
 Surface `responseText` (V2) or the text description and suggestions from
@@ -172,9 +177,9 @@ Surface `responseText` (V2) or the text description and suggestions from
 
 Save the generated screen assets to `.stitch/designs`:
 
-- **V2 (`/mcp/v2`):** Call `canvas_list` (`project_id`) to discover the newly
+- **V2 (`/mcp/v2`):** Call `canvas_list` (`projectId`) to discover the newly
   created `SCREEN` node(s) and their `sourceUri` paths (e.g.,
-  `screens/home/index.html`), then call `file_get` (`project_id`,
+  `screens/home/index.html`), then call `file_get` (`projectId`,
   `paths: [...]`) in a single batch and write each entry's `content` to
   `.stitch/designs/<slug>.html`.
 - **V1 (`/mcp/v1`):** Use **`download_file`** with `name` set to `htmlCode.name`
@@ -212,12 +217,12 @@ Delegate to the **upload-to-stitch** skill to upload the image to the project.
 
 - **V2 (`/mcp/v2`):** Call `canvas_list` to find the uploaded image's canvas node
   ID (or its project file path), then call `conversation_send_message` with
-  `canvas_node_ids: ["<uploaded-node-id>"]` and a descriptive prompt:
+  `canvasNodeIds: ["<uploaded-node-id>"]` and a descriptive prompt:
 
 ```json
 {
-  "project_id": "...",
-  "canvas_node_ids": ["<uploaded-node-id>"],
+  "projectId": "...",
+  "canvasNodeIds": ["<uploaded-node-id>"],
   "text": "[Describe what to adjust, enhance, or recreate from this mockup]"
 }
 ```
@@ -250,7 +255,7 @@ directly with `curl` or `web_fetch`).
 
 #### 1. Identify the Screen
 
-- **V2 (`/mcp/v2`):** Call `canvas_list` (with `project_id`) or `canvas_show` to
+- **V2 (`/mcp/v2`):** Call `canvas_list` (with `projectId`) or `canvas_show` to
   find the target screen's canvas node ID.
 - **V1 (`/mcp/v1`):** Call `list_screens` (with `projectId`) or `get_screen` (with
   `name: "projects/{projectId}/screens/{screenId}"`).
@@ -267,19 +272,26 @@ Apply the Prompt Enhancement Pipeline, focusing on specificity:
 
 #### 3. Apply the Edit
 
-- **V2 (`/mcp/v2`):** Call `conversation_send_message` with `canvas_node_ids` set
+- **V2 (`/mcp/v2`):** Call `conversation_send_message` with `canvasNodeIds` set
   to the target screen node ID(s) and your targeted edit prompt in `text`:
 
 ```json
 {
-  "project_id": "...",
-  "canvas_node_ids": ["<node-id>"],
+  "projectId": "...",
+  "canvasNodeIds": ["<node-id>"],
   "text": "[Your targeted edit prompt]"
 }
 ```
 
 - **V1 (`/mcp/v1`):** Call `edit_screens` with `projectId`, `selectedScreenIds`,
   and `prompt`.
+
+> [!WARNING]
+> `edit_screens` can report success without persisting the edit (see
+> [google-labs-code/stitch-sdk#361](https://github.com/google-labs-code/stitch-sdk/issues/361)).
+> Always verify the edit landed (step 7) before presenting it as done. If the
+> edit did not persist, retry once; if it still does not persist, make the edit
+> in the Stitch web UI instead.
 
 #### 4. Present AI Feedback
 
@@ -304,7 +316,13 @@ file tracks all screens, their device types, and design system info. See the
 
 #### 7. Verify and Repeat
 
-- Check the output screen to see if the changes were applied correctly.
+- Do not assume the edit persisted: re-fetch the screen with `get_screen`
+  (V1, with `name: "projects/{projectId}/screens/{screenId}"`) or `canvas_show`
+  (V2) and confirm the change is present, e.g. a new screen version exists.
+  For V1, `edit_screens` can report success without persisting the edit (see
+  [google-labs-code/stitch-sdk#361](https://github.com/google-labs-code/stitch-sdk/issues/361)).
+- If the change is missing, retry the edit once. If it still does not persist,
+  make the edit in the Stitch web UI instead.
 - If more polish is needed, repeat the edit flow with a new specific prompt.
 
 ---
@@ -321,15 +339,15 @@ identify the target screen.
 
 #### 2. Generate Variations
 
-- **V2 (`/mcp/v2`):** Call `conversation_send_message` with `canvas_node_ids` set
+- **V2 (`/mcp/v2`):** Call `conversation_send_message` with `canvasNodeIds` set
   to the target screen node ID(s) and specify the desired count, creative range
   (`REFINE` / `EXPLORE` / `REIMAGINE`), and aspects (`LAYOUT`, `COLOR_SCHEME`,
   etc.) in `text`:
 
 ```json
 {
-  "project_id": "...",
-  "canvas_node_ids": ["<node-id>"],
+  "projectId": "...",
+  "canvasNodeIds": ["<node-id>"],
   "text": "Generate 3 balanced variations exploring layout and color scheme: [direction]"
 }
 ```
@@ -351,6 +369,34 @@ directly with `curl` or `web_fetch`.
 
 - **Naming**: Use the screen ID or a descriptive slug for the filename.
 - **Directory**: Ensure `.stitch/designs` exists.
+
+---
+
+### Recover Screens After a Timeout (V1)
+
+`generate_screen_from_text`, `edit_screens`, and `generate_variants` can take
+several minutes. If your MCP client stops waiting first, Stitch usually still
+finishes the screen. `list_screens` and `get_project` may leave out a new screen
+until the project is opened in the Stitch web UI (see
+[google-labs-code/stitch-sdk#149](https://github.com/google-labs-code/stitch-sdk/issues/149)),
+so an empty result does not mean the generation failed.
+
+1. Do **not** repeat the call: that can create a duplicate screen.
+2. If you have the screen ID, call `get_screen` with
+   `name: "projects/{projectId}/screens/{screenId}"`. This works even when
+   `list_screens` does not show the screen.
+3. If the call timed out before returning an ID, wait about 3 minutes, then call
+   `list_screens` **once** and look for an ID that was not there before.
+4. If the screen is still missing, stop polling: the list may not update until
+   the project is opened. Give the user a direct link to the project,
+   `https://stitch.withgoogle.com/projects/<projectId>` with the real project ID
+   filled in, and ask them to open it, let it load, and tell you. Then call
+   `list_screens` again. You do not need a screen ID from the user.
+5. Generate again only if the user confirms that the screen is not in the web UI
+   either.
+
+To avoid the timeout, let the MCP client wait at least 5 minutes for Stitch
+tools, if it has a setting for that.
 
 --------------------------------------------------------------------------------
 
