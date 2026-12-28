@@ -155,10 +155,10 @@ updated: '2026-12-15'
 
 ---
 
-## 1.4. `documents`（6 个）
+## 1.4. `documents`（8 个）
 
 > [!info] 这一类管什么？
-> 日常办公与画图：Word（`docx`）、Excel（`xlsx`）、架构流程图（`drawio`）、中文思维导图（`mindmap-zh`）、模板渲染（`knap`）、arXiv 论文一键拆解（`paper-analysis-assistant`）。
+> 日常办公、画图与文本去 AI 味：Word（`docx`）、Excel（`xlsx`）、架构流程图（`drawio`）、中文思维导图（`mindmap-zh`）、模板渲染（`knap`）、arXiv 论文一键拆解（`paper-analysis-assistant`）、通用写作去 AI 味（`unslop-writing`，来自 `theclaymethod/unslop`）、中文学术论文降 AIGC 检测率（`humanizer-zh-academic`）。
 
 ### 1.4.1. 画架构图 / 流程图 / 中文思维导图（`drawio` / `mindmap-zh`）
 
@@ -175,6 +175,20 @@ updated: '2026-12-15'
 请用 `[docx / xlsx / paper-analysis-assistant]` 技能：
 - 输入文件或 arXiv 编号：[路径或编号]
 - 具体要求：[按模板生成或润色 Word / 清洗数据并配公式图表输出 Excel / 生成论文大白话总结、播客脚本与交互网页]
+```
+
+### 1.4.3. 通用文章去 AI 味 / 中文学术论文降 AIGC 率（`unslop-writing` / `humanizer-zh-academic`）
+
+> [!tip] 防混淆分流
+> - **前端/网页 UI 去 AI 味** → 走 `frontend-ui/skills/unslop`（见 1.6.1）
+> - **通用文案/博客/英文写作去 AI 味** → 走 `documents/skills/unslop-writing`（支持 `cleanup` 审查、`rewrite` 改写、`teach` 学个人文风、`mimic` 模仿文风）
+> - **中文学术论文/实验报告降 AIGC 检测率** → 走 `documents/skills/humanizer-zh-academic`
+
+```text
+请用 `[unslop-writing / humanizer-zh-academic]` 技能帮我去除文本中的 AI 写作痕迹：
+- 待处理文本或文件路径：[粘贴文本或本地文件路径]
+- 目标场景与模式：[通用文章/技术文档（cleanup 仅审查 / rewrite 改写 / mimic 模仿文风） / 中文学术论文降 AIGC 检测率（保留事实、数据与引用不变）]
+请先指出最明显的几处 AI 痕迹，再给出自然、克制的改写版本。
 ```
 
 ---

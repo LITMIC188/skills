@@ -8,8 +8,9 @@ description: >-
   claude-handoff、chief-of-staff、teach、writing-fragments、writing-shape、writing-beats、
   software-factory、tdd、code-review）、task-relay-planner、MCPHub 外部工具
   （task-relay-mcp、wechat-notify-mcp、qq-email、lighthouse-mcp-server、tencent-cvm/tat、
-  github、skillspector），或 GitHub Skills 全分类技能（ai-workflow、obsidian、ocr、documents、
-  nas-zspace、frontend-ui/去AI模板味/unslop、stitch、patent），或面对复杂任务不确定该调哪个技能/MCP 时触发。
+  github、skillspector），或 GitHub Skills 全分类技能（ai-workflow、obsidian、ocr、
+  documents/写作去AI味/unslop-writing/论文降AIGC/humanizer-zh-academic、nas-zspace、
+  frontend-ui/前端去AI模板味/unslop、stitch、patent），或面对复杂任务不确定该调哪个技能/MCP 时触发。
   负责自动匹配内置三套提示词速查库、智能预填上下文，并通过本地或 GitHub MCP 远程直读执行对应子技能 SKILL.md 或 MCP 工具。
 ---
 
@@ -51,7 +52,7 @@ description: >-
 
 ### 2.5 远程按需拉取子技能本体（零本地挂载模式）
 - 当命中 **路线 B（GitHub Skills）** 或 **路线 C（Matt-Skills）**，但当前环境未本地挂载对应子技能目录时，**禁止脑补技能内容或直接放弃**，按以下顺序远程拉取并执行：
-  1. **优先**：调用 `github` MCP 的 `get_file_contents`，参数 `owner: "LITMIC188"`、`repo: "skills"`、`ref: "refs/heads/main"`（或省略 `ref` 默认主分支）、`path: "<category>/skills/<skill>/SKILL.md"`（例如 `frontend-ui/skills/unslop/SKILL.md`）。
+  1. **优先**：调用 `github` MCP 的 `get_file_contents`，参数 `owner: "LITMIC188"`、`repo: "skills"`、`ref: "refs/heads/main"`（或省略 `ref` 默认主分支）、`path: "<category>/skills/<skill>/SKILL.md"`（注意区分防混淆：前端 UI 去 AI 味走 `frontend-ui/skills/unslop/SKILL.md`，通用文章去 AI 味走 `documents/skills/unslop-writing/SKILL.md`，中文学术降 AIGC 率走 `documents/skills/humanizer-zh-academic/SKILL.md`）。
   2. **备选**：若直连 `github` MCP 不可用，改调 `mcphub` 的 `github-get_file_contents`（参数相同）。
   3. **按需补读参考文件**：若 `SKILL.md` 中引用了同目录下的 `references/*.md`（如 `unslop` 的 `references/signs.md`、`references/cjk.md`、`references/tokens.md`），用同一接口按需远程拉取后再执行。
 

@@ -5,9 +5,22 @@ import argparse
 import filecmp
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import tempfile
+
+
+def apply_rename_skill(skill_dir: pathlib.Path, rename_to: str) -> None:
+    if not rename_to:
+        return
+    skill_md = skill_dir / "SKILL.md"
+    if not skill_md.exists():
+        return
+    text = skill_md.read_text(encoding="utf-8")
+    updated = re.sub(r"(?m)^name:\s*\S+\s*$", f"name: {rename_to}", text, count=1)
+    if updated != text:
+        skill_md.write_text(updated, encoding="utf-8")
 
 
 def dir_differs(src: pathlib.Path, dst: pathlib.Path) -> bool:
@@ -97,6 +110,7 @@ def main() -> int:
                     rel_dest = dest_tpl.replace("{name}", item.name)
                     if rel_dest in protected:
                         continue
+                    apply_rename_skill(item, m.get("rename_skill", ""))
                     if sync_dir(item, repo_root / rel_dest, args.dry_run):
                         changed_items.append(f"- `{rel_dest}` ← `{repo}@{rev}`")
 

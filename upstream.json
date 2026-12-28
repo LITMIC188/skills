@@ -249,6 +249,27 @@
           "dest": "obsidian/skills/qmd"
         }
       ]
+    },
+    {
+      "repo": "theclaymethod/unslop",
+      "branch": "main",
+      "mappings": [
+        {
+          "src": ".",
+          "dest": "documents/skills/unslop-writing",
+          "rename_skill": "unslop-writing"
+        }
+      ]
+    },
+    {
+      "repo": "redbaronyyyyy-eng/humanizer-zh-academic",
+      "branch": "main",
+      "mappings": [
+        {
+          "src": ".",
+          "dest": "documents/skills/humanizer-zh-academic"
+        }
+      ]
     }
   ]
 }

@@ -122,8 +122,8 @@ skills/
 
 ---
 
-### 5. `documents/` —— 文档处理、图表与论文（6 个）
-> 日常办公文档、表格、画图和学术论文处理。
+### 5. `documents/` —— 文档处理、图表、论文与写作去 AI 味（8 个）
+> 日常办公文档、表格、画图、学术论文处理，以及通用文本/中文学术写作去 AI 味。
 
 | 技能名 | 大白话说明（它是干嘛的） |
 | :--- | :--- |
@@ -133,6 +133,8 @@ skills/
 | `mindmap-zh` | 把文件、网页或一段话一键生成可交互的 Markmap 思维导图（中文版） |
 | `knap` | 用 Knap 模板引擎把结构化数据渲染成规范的 Markdown 文档 |
 | `paper-analysis-assistant` | 一键下载 arXiv 论文，自动生成词频分析、双人播客脚本、交互网页、PPT 与总结图 |
+| `unslop-writing` | 通用文章/文案去 AI 味（来自 `theclaymethod/unslop`，支持 `cleanup`/`rewrite`/`teach`/`mimic`，已重命名以区别于前端 `unslop`） |
+| `humanizer-zh-academic` | 中文学术论文/毕业论文降 AIGC 检测率与去 AI 机器腔专项润色技能（保留事实、数据与引用） |
 
 ---
 
