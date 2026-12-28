@@ -9,8 +9,8 @@ description: >-
   software-factory、tdd、code-review）、task-relay-planner、MCPHub 外部工具
   （task-relay-mcp、wechat-notify-mcp、qq-email、lighthouse-mcp-server、tencent-cvm/tat、
   github、skillspector），或 GitHub Skills 全分类技能（ai-workflow、obsidian、ocr、documents、
-  nas-zspace、frontend-ui、stitch、patent），或面对复杂任务不确定该调哪个技能/MCP 时触发。
-  负责自动匹配内置三套提示词速查库、智能预填上下文并直接调度执行对应的子技能 SKILL.md 或 MCP 工具。
+  nas-zspace、frontend-ui/去AI模板味/unslop、stitch、patent），或面对复杂任务不确定该调哪个技能/MCP 时触发。
+  负责自动匹配内置三套提示词速查库、智能预填上下文，并通过本地或 GitHub MCP 远程直读执行对应子技能 SKILL.md 或 MCP 工具。
 ---
 
 # Matt Prompt Router（全局总控路由 · 提示词与 MCP 自动调度）
@@ -48,6 +48,12 @@ description: >-
 - **存在缺失或高危写操作**：
   - 缺失关键业务参数时，用简洁编号列表逐项列出缺失项（每项附 1 句极简示例），等待用户补全；
   - 涉及**对外发送/删除邮件、删除文件、重启/关机云主机、放通防火墙端口、合并 PR、派发外部任务**等高危写操作时，必须先展示预览/Dry-run 清单，经用户确认后再调用写接口。
+
+### 2.5 远程按需拉取子技能本体（零本地挂载模式）
+- 当命中 **路线 B（GitHub Skills）** 或 **路线 C（Matt-Skills）**，但当前环境未本地挂载对应子技能目录时，**禁止脑补技能内容或直接放弃**，按以下顺序远程拉取并执行：
+  1. **优先**：调用 `github` MCP 的 `get_file_contents`，参数 `owner: "LITMIC188"`、`repo: "skills"`、`ref: "refs/heads/main"`（或省略 `ref` 默认主分支）、`path: "<category>/skills/<skill>/SKILL.md"`（例如 `frontend-ui/skills/unslop/SKILL.md`）。
+  2. **备选**：若直连 `github` MCP 不可用，改调 `mcphub` 的 `github-get_file_contents`（参数相同）。
+  3. **按需补读参考文件**：若 `SKILL.md` 中引用了同目录下的 `references/*.md`（如 `unslop` 的 `references/signs.md`、`references/cjk.md`、`references/tokens.md`），用同一接口按需远程拉取后再执行。
 
 ### 3. 联动执行（Skills + MCP 组合拳）
 - 当任务同时需要“专业手册”与“外部手脚”时，允许自动串联执行，例如：
